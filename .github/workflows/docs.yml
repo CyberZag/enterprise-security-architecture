@@ -1,0 +1,54 @@
+---
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: markdown, catalogs, links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python linters
+        run: python3 -m pip install --disable-pip-version-check pyyaml yamllint
+
+      - name: Validate catalogs and JSON
+        run: python3 scripts/validate_docs.py
+
+      - name: YAML lint
+        run: python3 -m yamllint -c .yamllint.yaml .
+
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2@0.17.2
+
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --timeout 20
+            --max-retries 2
+            --max-concurrency 4
+            --exclude-mail
+            "**/*.md"
+            "docs/soc/dashboard.html"

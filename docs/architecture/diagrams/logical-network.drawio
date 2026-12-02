@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="logical-network.drawio" name="logical-network">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Internet and SaaS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="420" y="40" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="3" value="Head office firewall" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="80" y="160" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="4" value="TOR fw01 10.20.1.1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="360" y="160" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="5" value="Azure Firewall 10.40.1.0/26" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="160" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="6" value="Head office 10.10.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="320" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="7" value="TOR 10.20.0.0/16 dc01 10.20.20.10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="320" y="320" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="8" value="Data center 10.30.0.0/16 dc02 10.30.20.11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="640" y="320" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="9" value="Azure spoke 10.50.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="460" width="220" height="60" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

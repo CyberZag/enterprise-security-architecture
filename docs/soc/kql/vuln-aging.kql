@@ -1,0 +1,12 @@
+// Template query. Not a measured result.
+// Age is computed inside the query from the rows that exist.
+// It is not a compliance percentage.
+DeviceTvmSoftwareVulnerabilities
+| summarize FirstSeen = min(TimeGenerated) by CveId, DeviceName, VulnerabilitySeverityLevel
+| extend AgeDays = datetime_diff('day', now(), FirstSeen)
+| extend AgeBucket = case(
+    AgeDays < 15, "under-15",
+    AgeDays < 30, "15-29",
+    AgeDays < 60, "30-59",
+    "60-plus")
+| summarize Devices = dcount(DeviceName) by VulnerabilitySeverityLevel, AgeBucket

@@ -1,0 +1,6 @@
+// Template query. Not a measured result.
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| extend Tactic = tostring(Tactics[0])
+| summarize Alerts = count() by Tactic
+| order by Alerts desc

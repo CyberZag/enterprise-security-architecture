@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph office [TOR office]
+    swo["sw-office"]
+    srv["Server room: fw01 core01 dc01"]
+  end
+  subgraph floor [Floor]
+    swf["sw-floor"]
+    scan["Scanners VLAN 40"]
+  end
+  subgraph docks [Docks]
+    swd["sw-dock"]
+    dockpc["Dock PCs VLAN 30"]
+  end
+  swo --- swf
+  swf --- swd

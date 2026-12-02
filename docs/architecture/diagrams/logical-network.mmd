@@ -1,0 +1,18 @@
+flowchart TB
+  inet["Internet and SaaS"]
+  hqfw["Head office firewall pair"]
+  whfw["TOR firewall fw01"]
+  azfw["Azure Firewall"]
+  office["Head office 10.10.0.0/16"]
+  dc["Data center 10.30.0.0/16"]
+  wh["TOR warehouse 10.20.0.0/16"]
+  spoke["Azure spoke 10.50.0.0/16"]
+
+  inet --- hqfw
+  inet --- whfw
+  inet --- azfw
+  hqfw --- office
+  hqfw --- dc
+  hqfw --- whfw
+  hqfw --- azfw
+  azfw --- spoke

@@ -1,0 +1,7 @@
+// Template query. Not a measured result.
+// BackupJob_CL is a custom table this design would create.
+// It is not a built-in Sentinel table.
+BackupJob_CL
+| where TimeGenerated > ago(2d)
+| summarize arg_max(TimeGenerated, Status_s, Workload_s) by JobName_s
+| summarize Jobs = count() by Status_s

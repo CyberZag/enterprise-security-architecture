@@ -1,0 +1,708 @@
+---
+# Lab design addresses. RFC 1918 and RFC 5737 only.
+# The warehouse prefixes match the warehouse network lab.
+# Host addresses are the design plan, not a discovery scan.
+
+version: 1
+domain: corp.contoso.local
+naming_map:
+  - architecture: dc01
+    lab: dc01 in the warehouse network lab and the directory lab
+    address: 10.20.20.10
+    note: TOR warehouse site, VLAN 20. PDC emulator. This address is not reused in the data center.
+  - architecture: dc02
+    lab: none
+    address: 10.30.20.11
+    note: Second domain controller, data center VLAN 20, prefix 10.30.20.0/24.
+  - architecture: fw01
+    lab: fw01
+    address: 10.20.1.1
+    note: Warehouse edge. The lab runs one pfSense. The target is an HA pair after a transit renumber.
+  - architecture: file01
+    lab: file01
+    address: 10.20.20.11
+    note: Warehouse file shares and the scanner app.
+  - architecture: log01
+    lab: log01
+    address: 10.20.20.12
+    note: Warehouse collector.
+
+subnets:
+  - cidr: 10.10.1.0/29
+    site: hq
+    vlan: null
+    name: HQ-TRANSIT-OFFICE
+    gateway: 10.10.1.1
+    status: allocated
+    purpose: HQ firewall HA pair to the office core.
+
+  - cidr: 10.10.10.0/24
+    site: hq
+    vlan: 10
+    name: HQ-MGMT
+    gateway: 10.10.10.1
+    status: allocated
+    purpose: In-band management of HQ switches, APs, and the wireless controller.
+
+  - cidr: 10.10.30.0/24
+    site: hq
+    vlan: 30
+    name: HQ-OFFICE
+    gateway: 10.10.30.1
+    status: allocated
+    purpose: Toronto office workstations.
+
+  - cidr: 10.10.31.0/24
+    site: hq
+    vlan: 31
+    name: HQ-FINANCE
+    gateway: 10.10.31.1
+    status: allocated
+    purpose: Finance workstations. Separate from the general office VLAN.
+
+  - cidr: 10.10.50.0/24
+    site: hq
+    vlan: 50
+    name: HQ-WIFI
+    gateway: 10.10.50.1
+    status: allocated
+    purpose: Corporate Wi-Fi. WPA3-Enterprise.
+
+  - cidr: 10.10.60.0/24
+    site: hq
+    vlan: 60
+    name: HQ-GUEST
+    gateway: 10.10.60.1
+    status: allocated
+    purpose: Guest Wi-Fi. Internet only. Public DNS.
+
+  - cidr: 10.10.70.0/24
+    site: hq
+    vlan: 70
+    name: HQ-CCTV
+    gateway: 10.10.70.1
+    status: allocated
+    purpose: HQ cameras. No internet.
+
+  - cidr: 10.10.80.0/24
+    site: hq
+    vlan: 80
+    name: HQ-PRINT
+    gateway: 10.10.80.1
+    status: allocated
+    purpose: HQ printers.
+
+  - cidr: 10.10.90.0/24
+    site: hq
+    vlan: 90
+    name: HQ-VOICE
+    gateway: 10.10.90.1
+    status: allocated
+    purpose: HQ phones.
+
+  - cidr: 10.10.100.0/24
+    site: hq
+    vlan: 100
+    name: HQ-DMZ
+    gateway: 10.10.100.1
+    status: allocated
+    purpose: DMZ on the HQ firewall, not on the office core.
+
+  - cidr: 10.10.110.0/24
+    site: hq
+    vlan: 110
+    name: HQ-BADGE
+    gateway: 10.10.110.1
+    status: allocated
+    purpose: HQ badge readers and door controllers.
+
+  - cidr: 10.20.1.0/30
+    site: tor
+    vlan: null
+    name: WH-TRANSIT
+    gateway: 10.20.1.1
+    status: allocated
+    purpose: Warehouse firewall to core01. Matches the lab /30.
+
+  - cidr: 10.20.10.0/24
+    site: tor
+    vlan: 10
+    name: MGMT
+    gateway: 10.20.10.1
+    status: allocated
+    purpose: Warehouse switch and AP management. No DHCP.
+
+  - cidr: 10.20.20.0/24
+    site: tor
+    vlan: 20
+    name: SERVERS
+    gateway: 10.20.20.1
+    status: allocated
+    purpose: Warehouse site servers. Not extended to access switches.
+
+  - cidr: 10.20.30.0/24
+    site: tor
+    vlan: 30
+    name: OFFICE
+    gateway: 10.20.30.1
+    status: allocated
+    purpose: Warehouse office PCs and dock PCs.
+
+  - cidr: 10.20.40.0/24
+    site: tor
+    vlan: 40
+    name: SCANNERS
+    gateway: 10.20.40.1
+    status: allocated
+    purpose: Handheld scanners and wired scanner docks.
+
+  - cidr: 10.20.50.0/24
+    site: tor
+    vlan: 50
+    name: CORP-WIFI
+    gateway: 10.20.50.1
+    status: allocated
+    purpose: Warehouse staff laptops.
+
+  - cidr: 10.20.60.0/24
+    site: tor
+    vlan: 60
+    name: GUEST
+    gateway: 10.20.60.1
+    status: allocated
+    purpose: Guest Wi-Fi. Public DNS. Internet only.
+
+  - cidr: 10.20.70.0/24
+    site: tor
+    vlan: 70
+    name: CCTV
+    gateway: 10.20.70.1
+    status: allocated
+    purpose: Warehouse cameras. No internet.
+
+  - cidr: 10.20.80.0/24
+    site: tor
+    vlan: 80
+    name: PRINTERS
+    gateway: 10.20.80.1
+    status: allocated
+    purpose: Office printers and label printers.
+
+  - cidr: 10.20.90.0/24
+    site: tor
+    vlan: 90
+    name: VOIP
+    gateway: 10.20.90.1
+    status: allocated
+    purpose: Warehouse phones.
+
+  - cidr: 10.20.100.0/24
+    site: tor
+    vlan: 100
+    name: DMZ
+    gateway: 10.20.100.1
+    status: allocated
+    purpose: Optional portal on fw01. Not on the core.
+
+  - cidr: 10.20.110.0/24
+    site: tor
+    vlan: 110
+    name: TOR-BADGE
+    gateway: 10.20.110.1
+    status: allocated
+    purpose: Badge controllers. Added by this architecture. Not in the lab base paste.
+
+  - cidr: 10.30.1.0/29
+    site: dc-tor
+    vlan: null
+    name: DC-TRANSIT
+    gateway: 10.30.1.1
+    status: allocated
+    purpose: HQ firewall HA pair to the data center core.
+
+  - cidr: 10.30.10.0/24
+    site: dc-tor
+    vlan: 10
+    name: HV-MGMT
+    gateway: 10.30.10.1
+    status: allocated
+    purpose: Hypervisor management.
+
+  - cidr: 10.30.11.0/24
+    site: dc-tor
+    vlan: 11
+    name: OOB
+    gateway: 10.30.11.1
+    status: allocated
+    purpose: Out-of-band management. Separate switch. Not routed to the warehouse.
+
+  - cidr: 10.30.12.0/24
+    site: dc-tor
+    vlan: 12
+    name: PAW
+    gateway: 10.30.12.1
+    status: allocated
+    purpose: Privileged access workstations and the tier-1 jump host.
+
+  - cidr: 10.30.20.0/24
+    site: dc-tor
+    vlan: 20
+    name: IDENTITY
+    gateway: 10.30.20.1
+    status: allocated
+    purpose: Domain controllers and Entra Connect.
+
+  - cidr: 10.30.21.0/24
+    site: dc-tor
+    vlan: 21
+    name: FILES
+    gateway: 10.30.21.1
+    status: allocated
+    purpose: HQ file servers.
+
+  - cidr: 10.30.22.0/24
+    site: dc-tor
+    vlan: 22
+    name: APP
+    gateway: 10.30.22.1
+    status: allocated
+    purpose: Line-of-business application servers.
+
+  - cidr: 10.30.23.0/24
+    site: dc-tor
+    vlan: 23
+    name: DATA
+    gateway: 10.30.23.1
+    status: allocated
+    purpose: Database servers.
+
+  - cidr: 10.30.24.0/24
+    site: dc-tor
+    vlan: 24
+    name: LOGGING
+    gateway: 10.30.24.1
+    status: allocated
+    purpose: Collectors and the explicit proxy.
+
+  - cidr: 10.30.25.0/24
+    site: dc-tor
+    vlan: 25
+    name: BACKUP
+    gateway: 10.30.25.1
+    status: allocated
+    purpose: Backup server and online repository.
+
+  - cidr: 10.30.26.0/24
+    site: dc-tor
+    vlan: 26
+    name: PKI
+    gateway: 10.30.26.1
+    status: allocated
+    purpose: Online issuing CA. The root CA is offline.
+
+  - cidr: 10.30.27.0/24
+    site: dc-tor
+    vlan: 27
+    name: PHYSSEC
+    gateway: 10.30.27.1
+    status: allocated
+    purpose: HQ access-control server and HQ NVR.
+
+  - cidr: 10.30.28.0/24
+    site: dc-tor
+    vlan: 28
+    name: STORAGE
+    gateway: null
+    status: allocated
+    purpose: Hypervisor storage NICs and the array. No gateway. Not advertised.
+
+  - cidr: 10.40.0.0/27
+    site: azure-hub
+    vlan: null
+    name: GatewaySubnet
+    gateway: null
+    status: allocated
+    purpose: Azure VPN gateway subnet. The name is the one Azure requires.
+
+  - cidr: 10.40.1.0/26
+    site: azure-hub
+    vlan: null
+    name: AzureFirewallSubnet
+    gateway: null
+    status: allocated
+    purpose: Azure Firewall. The name and the /26 are what Azure requires.
+
+  - cidr: 10.40.2.0/26
+    site: azure-hub
+    vlan: null
+    name: AzureBastionSubnet
+    gateway: null
+    status: allocated
+    purpose: Azure Bastion. The name is the one Azure requires.
+
+  - cidr: 10.40.11.0/24
+    site: azure-hub
+    vlan: null
+    name: snet-dns
+    gateway: null
+    status: allocated
+    purpose: Private DNS resolver inbound endpoint.
+
+  - cidr: 10.40.12.0/24
+    site: azure-hub
+    vlan: null
+    name: snet-mgmt
+    gateway: null
+    status: allocated
+    purpose: Hub management workloads, if any are added later.
+
+  - cidr: 10.50.1.0/24
+    site: azure-spoke
+    vlan: null
+    name: snet-app
+    gateway: null
+    status: allocated
+    purpose: Spoke application subnet.
+
+  - cidr: 10.50.2.0/24
+    site: azure-spoke
+    vlan: null
+    name: snet-data
+    gateway: null
+    status: allocated
+    purpose: Spoke data subnet. Private access only.
+
+  - cidr: 10.50.3.0/24
+    site: azure-spoke
+    vlan: null
+    name: snet-pe
+    gateway: null
+    status: allocated
+    purpose: Private endpoints, including backup storage.
+
+  - cidr: 10.51.0.0/24
+    site: azure-spoke
+    vlan: null
+    name: RESERVED-AZURE-DC
+    gateway: null
+    status: reserved
+    purpose: Reserved for a future domain controller in Azure. Not built.
+
+  - cidr: 10.60.0.0/16
+    site: ott
+    vlan: null
+    name: RESERVED-OTT
+    gateway: null
+    status: reserved
+    purpose: Reserved so the Ottawa OU in the directory has a supernet. No site is built.
+
+  - cidr: 10.200.0.0/24
+    site: remote
+    vlan: null
+    name: VPN
+    gateway: null
+    status: allocated
+    purpose: Remote-access pool from the warehouse lab. IT VPN in this architecture.
+
+  - cidr: 10.210.0.0/24
+    site: remote
+    vlan: null
+    name: ZTNA
+    gateway: null
+    status: allocated
+    purpose: Staff remote-access pool for the ZTNA design.
+
+  - cidr: 10.255.1.0/30
+    site: wan
+    vlan: null
+    name: TUN-HQ-WH
+    gateway: null
+    status: allocated
+    purpose: Route-based tunnel addresses between the HQ and warehouse firewalls.
+
+  - cidr: 10.255.2.0/30
+    site: wan
+    vlan: null
+    name: TUN-HQ-AZURE
+    gateway: null
+    status: allocated
+    purpose: Route-based tunnel addresses between the HQ firewall and the Azure VPN gateway.
+
+  - cidr: 172.16.1.0/24
+    site: tor-lab
+    vlan: null
+    name: LAB-ISP
+    gateway: 172.16.1.1
+    status: allocated
+    purpose: Simulated ISP inside the warehouse lab. Not a provider allocation.
+
+  - cidr: 203.0.113.0/24
+    site: documentation
+    vlan: null
+    name: TEST-NET-3
+    gateway: null
+    status: documentation
+    purpose: RFC 5737 documentation addresses for public-side labels.
+
+hosts:
+  - name: fw-hq-vip
+    site: hq
+    role: HQ firewall inside virtual addresses
+    addresses: [10.10.1.1, 10.30.1.1, 203.0.113.10, 203.0.113.11]
+  - name: fw-hq-a
+    site: hq
+    role: HQ firewall node A
+    addresses: [10.10.1.3, 10.30.1.3]
+  - name: fw-hq-b
+    site: hq
+    role: HQ firewall node B
+    addresses: [10.10.1.4, 10.30.1.4]
+  - name: core-hq
+    site: hq
+    role: Office core
+    addresses: [10.10.1.2, 10.10.10.1]
+  - name: sw-hq-f1
+    site: hq
+    role: Floor 1 access switch
+    addresses: [10.10.10.11]
+  - name: sw-hq-f2
+    site: hq
+    role: Floor 2 access switch
+    addresses: [10.10.10.12]
+  - name: wlc01
+    site: hq
+    role: Wireless controller
+    addresses: [10.10.10.30]
+  - name: ap-hq-f1
+    site: hq
+    role: Floor 1 AP
+    addresses: [10.10.10.31]
+  - name: ap-hq-f2
+    site: hq
+    role: Floor 2 AP
+    addresses: [10.10.10.32]
+  - name: pbx-hq01
+    site: hq
+    role: HQ phone system
+    addresses: [10.10.90.10]
+  - name: core-dc
+    site: dc-tor
+    role: Data center core
+    addresses: [10.30.1.2, 10.30.10.1]
+  - name: hv01
+    site: dc-tor
+    role: Hypervisor node
+    addresses: [10.30.10.11, 10.30.28.11]
+  - name: hv02
+    site: dc-tor
+    role: Hypervisor node
+    addresses: [10.30.10.12, 10.30.28.12]
+  - name: hv03
+    site: dc-tor
+    role: Hypervisor node
+    addresses: [10.30.10.13, 10.30.28.13]
+  - name: oob-sw01
+    site: dc-tor
+    role: Out-of-band switch
+    addresses: [10.30.11.2]
+  - name: paw01
+    site: dc-tor
+    role: Privileged access workstation
+    addresses: [10.30.12.10]
+  - name: paw02
+    site: dc-tor
+    role: Privileged access workstation
+    addresses: [10.30.12.11]
+  - name: jump01
+    site: dc-tor
+    role: Tier-1 jump host
+    addresses: [10.30.12.20]
+  - name: dc01
+    site: tor
+    role: Domain controller, PDC emulator
+    addresses: [10.20.20.10]
+    lab_name: dc01
+  - name: dc02
+    site: dc-tor
+    role: Second domain controller
+    addresses: [10.30.20.11]
+  - name: aadconnect01
+    site: dc-tor
+    role: Entra Connect
+    addresses: [10.30.20.20]
+  - name: file-hq01
+    site: dc-tor
+    role: HQ file server
+    addresses: [10.30.21.10]
+  - name: app01
+    site: dc-tor
+    role: Line-of-business app
+    addresses: [10.30.22.10]
+  - name: sql01
+    site: dc-tor
+    role: Database
+    addresses: [10.30.23.10]
+  - name: log-hq01
+    site: dc-tor
+    role: HQ log collector
+    addresses: [10.30.24.10]
+  - name: proxy01
+    site: dc-tor
+    role: Explicit proxy for servers
+    addresses: [10.30.24.20]
+  - name: bak01
+    site: dc-tor
+    role: Backup server
+    addresses: [10.30.25.10]
+  - name: pki01
+    site: dc-tor
+    role: Issuing CA
+    addresses: [10.30.26.10]
+  - name: acs01
+    site: dc-tor
+    role: Access control server
+    addresses: [10.30.27.10]
+  - name: nvr-hq01
+    site: dc-tor
+    role: HQ network video recorder
+    addresses: [10.30.27.11]
+  - name: san01
+    site: dc-tor
+    role: Shared storage
+    addresses: [10.30.28.10]
+  - name: fw01
+    site: tor
+    role: Warehouse firewall
+    addresses: [10.20.1.1, 172.16.1.2]
+    lab_name: fw01
+  - name: lab-isp
+    site: tor-lab
+    role: Simulated ISP gateway
+    addresses: [172.16.1.1]
+  - name: core01
+    site: tor
+    role: Warehouse core
+    addresses: [10.20.1.2, 10.20.10.1]
+    lab_name: core01
+  - name: sw-office
+    site: tor
+    role: Office access switch
+    addresses: [10.20.10.11]
+  - name: sw-floor
+    site: tor
+    role: Floor access switch
+    addresses: [10.20.10.12]
+  - name: sw-dock
+    site: tor
+    role: Dock access switch
+    addresses: [10.20.10.13]
+  - name: ap-office
+    site: tor
+    role: Office AP
+    addresses: [10.20.10.21]
+  - name: ap-floor-1
+    site: tor
+    role: Floor AP
+    addresses: [10.20.10.22]
+  - name: ap-floor-2
+    site: tor
+    role: Floor AP
+    addresses: [10.20.10.23]
+  - name: ap-dock
+    site: tor
+    role: Dock AP
+    addresses: [10.20.10.24]
+  - name: file01
+    site: tor
+    role: Warehouse files and scanner app
+    addresses: [10.20.20.11]
+    lab_name: file01
+  - name: log01
+    site: tor
+    role: Warehouse collector
+    addresses: [10.20.20.12]
+    lab_name: log01
+  - name: nvr01
+    site: tor
+    role: Warehouse NVR
+    addresses: [10.20.20.13]
+    lab_name: nvr01
+  - name: pbx01
+    site: tor
+    role: Warehouse phone system
+    addresses: [10.20.20.14]
+    lab_name: pbx01
+  - name: bak-tor
+    site: tor
+    role: Warehouse backup proxy
+    addresses: [10.20.20.15]
+  - name: admin01
+    site: tor
+    role: Warehouse site admin PC
+    addresses: [10.20.30.10]
+    lab_name: admin01
+  - name: user01
+    site: tor
+    role: Example office PC
+    addresses: [10.20.30.51]
+  - name: dock01
+    site: tor
+    role: Example dock PC
+    addresses: [10.20.30.60]
+  - name: scanner01
+    site: tor
+    role: Example handheld
+    addresses: [10.20.40.51]
+  - name: printer01
+    site: tor
+    role: Warehouse office printer
+    addresses: [10.20.80.10]
+  - name: label-floor
+    site: tor
+    role: Floor label printer
+    addresses: [10.20.80.20]
+  - name: label-dock
+    site: tor
+    role: Dock label printer
+    addresses: [10.20.80.21]
+  - name: cam-office
+    site: tor
+    role: Office camera
+    addresses: [10.20.70.10]
+  - name: cam-floor-1
+    site: tor
+    role: Floor camera
+    addresses: [10.20.70.11]
+  - name: cam-dock-1
+    site: tor
+    role: Dock camera
+    addresses: [10.20.70.20]
+  - name: portal01
+    site: tor
+    role: Optional DMZ portal
+    addresses: [10.20.100.10]
+    lab_name: portal01
+  - name: badge-wh1
+    site: tor
+    role: Warehouse door controller
+    addresses: [10.20.110.10]
+  - name: wh-isp-doc
+    site: documentation
+    role: Documentation address for the warehouse provider side
+    addresses: [203.0.113.20]
+  - name: azure-fw
+    site: azure-hub
+    role: Azure Firewall private address, design label
+    addresses: [10.40.1.4]
+  - name: azure-bastion
+    site: azure-hub
+    role: Azure Bastion private address, design label
+    addresses: [10.40.2.4]
+  - name: azure-dns-in
+    site: azure-hub
+    role: Private DNS resolver inbound, design label
+    addresses: [10.40.11.4]
+  - name: azure-vpn-doc
+    site: documentation
+    role: Documentation label for the Azure VPN gateway public address
+    addresses: [203.0.113.50]

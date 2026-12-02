@@ -1,0 +1,214 @@
+---
+# Qualitative design register. Likelihood and impact are 1 to 5 judgments
+# for sequencing work. They are not measured frequencies or loss amounts.
+
+version: 1
+scale:
+  likelihood: "1 rare in this design, 5 expected if the control is missing"
+  impact: "1 contained nuisance, 5 identity or the business stops"
+  score: likelihood * impact
+ratings:
+  - {min: 1, max: 6, label: low}
+  - {min: 7, max: 12, label: medium}
+  - {min: 13, max: 25, label: high}
+
+risks:
+  - id: R-01
+    asset: AST-SCAN
+    threat: A handheld leaves the building and is used as a general client.
+    likelihood: 3
+    impact: 3
+    treatment: mitigate
+    control: Scanner VLAN allows DNS, the scanner app, and label printing.
+    residual: A stolen scanner can still submit whatever the app allows that device to submit.
+    owner: warehouse operations
+
+  - id: R-02
+    asset: AST-GUEST
+    threat: A visitor scans office and server addresses.
+    likelihood: 4
+    impact: 4
+    treatment: mitigate
+    control: Guest policy is internet only, with public DNS, at the core and again at the firewall.
+    residual: Same-VLAN guest clients can still see each other if client isolation is off.
+    owner: IT operations
+
+  - id: R-03
+    asset: AST-END
+    threat: A staff member submits credentials to a phishing page.
+    likelihood: 4
+    impact: 4
+    treatment: mitigate
+    control: MFA, conditional access, mail filtering, and the phishing playbook.
+    residual: A session that is already open can be used until it is revoked.
+    owner: IT operations
+
+  - id: R-04
+    asset: AST-FILE-WH
+    threat: Ransomware encrypts file shares and the scanner app host.
+    likelihood: 3
+    impact: 5
+    treatment: mitigate
+    control: Segmentation, EDR containment, and backups that the host cannot delete.
+    residual: Restore time is a design target until a restore test is recorded.
+    owner: IT operations
+
+  - id: R-05
+    asset: AST-ID
+    threat: A daily account or a help-desk account holds standing domain admin.
+    likelihood: 2
+    impact: 5
+    treatment: mitigate
+    control: Tiered accounts, delegation on site user OUs, and Protected Users for tier 0 and tier 1.
+    residual: Break-glass accounts are permanent domain admins and have to stay that way.
+    owner: identity admin
+
+  - id: R-06
+    asset: AST-CAM-WH
+    threat: A camera opens a session to the internet and sends footage out.
+    likelihood: 3
+    impact: 3
+    treatment: mitigate
+    control: Camera policy is the recorder and NTP. No internet permit.
+    residual: A camera that is plugged into an office port inherits the office policy.
+    owner: physical security
+
+  - id: R-07
+    asset: AST-BADGE
+    threat: A lost badge opens doors after the person should have lost access.
+    likelihood: 3
+    impact: 4
+    treatment: mitigate
+    control: Leaver checklist disables the badge with the account. Doors fail to the building's chosen safe state.
+    residual: A cloned badge works until the controller denies that credential.
+    owner: physical security
+
+  - id: R-08
+    asset: AST-NET
+    threat: A vendor remote-access product is left on the internet.
+    likelihood: 3
+    impact: 5
+    treatment: mitigate
+    control: Vendors use the ZTNA path to a named host, with a ticket, and the account is removed when the ticket closes.
+    residual: A vendor appliance shipped with its own tunnel is a separate review before it is installed.
+    owner: IT operations
+
+  - id: R-09
+    asset: AST-BAK
+    threat: The backup jobs report success and the restore fails.
+    likelihood: 3
+    impact: 5
+    treatment: mitigate
+    control: "3-2-1-1-0 design and a restore test on the validation plan."
+    residual: The zero-error part of that pattern is unmet until a restore is recorded.
+    owner: IT operations
+
+  - id: R-10
+    asset: AST-ID
+    threat: The Entra Connect server is the path an attacker uses into the tenant.
+    likelihood: 2
+    impact: 5
+    treatment: mitigate
+    control: aadconnect01 is a member server in the identity VLAN. Tier 0 admins it from a PAW. It is not a domain controller.
+    residual: Password hash sync means the hash material the tenant holds is only as safe as the tenant.
+    owner: identity admin
+
+  - id: R-11
+    asset: AST-NET
+    threat: The edge firewall stays on a vulnerable release.
+    likelihood: 3
+    impact: 5
+    treatment: mitigate
+    control: Monthly maintenance window, an emergency window for an exploited edge flaw, and a second node so one can be patched.
+    residual: The warehouse lab is one firewall until the HA phase is built.
+    owner: IT operations
+
+  - id: R-12
+    asset: AST-NET
+    threat: Someone plugs a small router into a floor port and answers DHCP.
+    likelihood: 3
+    impact: 4
+    treatment: mitigate
+    control: DHCP snooping, dynamic ARP inspection, unused ports shut, BPDU guard on access ports.
+    residual: Those features are only as good as the trust boundary on the uplink.
+    owner: IT operations
+
+  - id: R-13
+    asset: AST-PAY
+    threat: A card number is typed into email or the warehouse app.
+    likelihood: 3
+    impact: 5
+    treatment: avoid
+    control: Hosted payment page. Finance procedure says the number is typed only into that page. DLP watches for the pattern.
+    residual: A person can still read a number aloud or photograph a card. That is a process failure, and the log may not show it.
+    owner: finance
+
+  - id: R-14
+    asset: AST-ID
+    threat: The warehouse site DC is down and the floor cannot sign in or resolve names.
+    likelihood: 3
+    impact: 3
+    treatment: mitigate
+    control: dc01 at 10.20.20.10 is TOR DNS and DHCP. dc02 in the data center is the second writable DC.
+    residual: One warehouse DC is a single point for that building's DNS and DHCP.
+    owner: identity admin
+
+  - id: R-15
+    asset: AST-NET
+    threat: Out-of-band management is reachable from a user VLAN.
+    likelihood: 2
+    impact: 5
+    treatment: mitigate
+    control: OOB is its own switch and its own firewall interface. Only the PAW subnet may start a session.
+    residual: The console in the data center is still a keyboard. The room has to stay controlled.
+    owner: IT operations
+
+  - id: R-16
+    asset: AST-LOG
+    threat: The only copy of a log is on the host that was just wiped.
+    likelihood: 3
+    impact: 4
+    treatment: mitigate
+    control: Syslog and Windows event forwarding to a collector, then to the SIEM, with the collector on a different VLAN.
+    residual: A gap exists until the forwarder is installed. The evidence block is where that install is recorded.
+    owner: IT operations
+
+  - id: R-17
+    asset: AST-FILE-HQ
+    threat: A staff account copies a confidential share to personal email.
+    likelihood: 3
+    impact: 3
+    treatment: mitigate
+    control: AGDLP on the share, DLP on email and the endpoint, and no guest path to the share.
+    residual: A photo of a screen does not pass through DLP.
+    owner: IT operations
+
+  - id: R-18
+    asset: AST-BAK
+    threat: A storage account or a snapshot is left open to the internet.
+    likelihood: 3
+    impact: 5
+    treatment: mitigate
+    control: Private endpoint, no public network access, and a policy that denies public blob access.
+    residual: A later change can still open it. The change path and the activity log are the backstop.
+    owner: IT operations
+
+  - id: R-19
+    asset: AST-HV
+    threat: The Toronto data center loses power, cooling, or the room.
+    likelihood: 2
+    impact: 5
+    treatment: mitigate
+    control: Dual UPS, environmental alarms, and an offsite backup copy. RTO and RPO are design targets.
+    residual: There is one data center. A second site is not part of this design.
+    owner: IT operations
+
+  - id: R-20
+    asset: AST-ID
+    threat: A leftover service account with a guessable password is requested for a Kerberos ticket.
+    likelihood: 2
+    impact: 5
+    treatment: mitigate
+    control: gMSA where the workload can use one. AES only. Service accounts are not domain admins.
+    residual: svc-wms in the warehouse lab remains until the app can use a gMSA.
+    owner: identity admin

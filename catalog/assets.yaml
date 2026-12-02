@@ -1,0 +1,150 @@
+---
+version: 1
+classes: [public, internal, confidential, restricted]
+assets:
+  - id: AST-ID
+    name: Active Directory and Entra ID
+    classification: restricted
+    sites: [dc-tor, tor, azure]
+    owner: identity admin
+    why: Accounts, group policy, and the hybrid tenant are the path to every other system.
+
+  - id: AST-FILE-HQ
+    name: HQ file shares
+    classification: confidential
+    sites: [dc-tor]
+    owner: IT operations
+    why: Contracts, HR files, and internal procedures live on file-hq01.
+
+  - id: AST-FILE-WH
+    name: Warehouse shares and scanner app
+    classification: confidential
+    sites: [tor]
+    owner: warehouse operations
+    why: Inventory and shipping data. The lab app on file01 is the system the scanners use.
+
+  - id: AST-SQL
+    name: Line-of-business database
+    classification: confidential
+    sites: [dc-tor]
+    owner: IT operations
+    why: Orders and customer records. Card numbers are not a column in this design.
+
+  - id: AST-PAY
+    name: Hosted payment redirect
+    classification: restricted
+    sites: [hq]
+    owner: finance
+    why: Customers pay on a provider page. This asset is the redirect and the finance PC used to open it.
+
+  - id: AST-CAM-WH
+    name: Warehouse camera footage
+    classification: confidential
+    sites: [tor]
+    owner: physical security
+    why: Footage of staff, docks, and goods. nvr01 holds it.
+
+  - id: AST-CAM-HQ
+    name: HQ camera footage
+    classification: confidential
+    sites: [hq, dc-tor]
+    owner: physical security
+    why: Office and data center footage on nvr-hq01.
+
+  - id: AST-BADGE
+    name: Badge and door control
+    classification: confidential
+    sites: [hq, tor, dc-tor]
+    owner: physical security
+    why: Who can open which door. acs01 and the door controllers.
+
+  - id: AST-NET
+    name: Network devices and the management plane
+    classification: restricted
+    sites: [hq, tor, dc-tor]
+    owner: IT operations
+    why: A change on a core or a firewall is a change to every zone.
+
+  - id: AST-HV
+    name: Hypervisor cluster and shared storage
+    classification: restricted
+    sites: [dc-tor]
+    owner: IT operations
+    why: The cluster runs the domain controllers, the database, and the collectors.
+
+  - id: AST-BAK
+    name: Backups and offline copies
+    classification: restricted
+    sites: [dc-tor, tor]
+    owner: IT operations
+    why: The copy that has to exist when the online copy is encrypted or deleted.
+
+  - id: AST-LOG
+    name: Security logs
+    classification: confidential
+    sites: [dc-tor, tor, azure]
+    owner: IT operations
+    why: Detection and an investigation both depend on logs that outlive the host.
+
+  - id: AST-PAW
+    name: Privileged access workstations
+    classification: restricted
+    sites: [dc-tor]
+    owner: identity admin
+    why: paw01 and paw02 are the only desktops that administer identity.
+
+  - id: AST-END
+    name: Staff endpoints
+    classification: internal
+    sites: [hq, tor]
+    owner: IT operations
+    why: Daily PCs and laptops. A phished mailbox starts here.
+
+  - id: AST-FIN
+    name: Finance workstations
+    classification: confidential
+    sites: [hq]
+    owner: finance
+    why: The PCs that open the hosted payment page and the finance share.
+
+  - id: AST-SCAN
+    name: Handheld scanners
+    classification: internal
+    sites: [tor]
+    owner: warehouse operations
+    why: Shared floor devices. They can change inventory.
+
+  - id: AST-MAIL
+    name: Email
+    classification: confidential
+    sites: [azure]
+    owner: IT operations
+    why: Exchange Online. Mail is personal information and a phishing path.
+
+  - id: AST-PKI
+    name: PKI and keys
+    classification: restricted
+    sites: [dc-tor]
+    owner: identity admin
+    why: Issuing CA, offline root, BitLocker recovery, and TDE certificates.
+
+  - id: AST-PRINT
+    name: Printers and label printers
+    classification: internal
+    sites: [hq, tor]
+    owner: IT operations
+    why: They receive documents. Label printers receive shipping data.
+
+  - id: AST-VOICE
+    name: Phones
+    classification: internal
+    sites: [hq, tor]
+    owner: IT operations
+    why: Voice is its own VLAN so a phone is not a PC.
+
+  - id: AST-GUEST
+    name: Guest wireless
+    classification: public
+    sites: [hq, tor]
+    owner: IT operations
+    why: The asset is the boundary. Guest traffic is untrusted by design.

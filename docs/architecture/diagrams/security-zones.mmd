@@ -1,0 +1,14 @@
+flowchart TB
+  l5["Level 5: internet, guest, SaaS"]
+  l4["Level 4: head office, dc02, files, data"]
+  l35["Level 3.5: DMZ"]
+  l3["Level 3: TOR operations, scanners, dc01"]
+  l2["Level 2: NVR, access control, label printers"]
+  l1["Level 1: door controllers and encoders"]
+  l0["Level 0: readers, contacts, camera heads"]
+  l5 --- l4
+  l4 --- l35
+  l4 --- l3
+  l3 --- l2
+  l2 --- l1
+  l1 --- l0

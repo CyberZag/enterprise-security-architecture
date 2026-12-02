@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Security zones</title>
+  <desc id="desc">Purdue-style zones for a distribution site, not a plant. TOR operations include dc01.</desc>
+  <rect width="1100" height="640" fill="#f4f6f8"/>
+  <text x="40" y="36" font-family="Segoe UI, sans-serif" font-size="20" fill="#1c2834">Security zones</text>
+  <text x="40" y="58" font-family="Segoe UI, sans-serif" font-size="13" fill="#52606d">Distribution warehouse, not a manufacturing plant. Lab design, not production.</text>
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#1c2834">
+    <rect x="280" y="80" width="540" height="52" rx="6" fill="#f3d6d8" stroke="#8c3a3a"/>
+    <text x="550" y="112" text-anchor="middle">Level 5. Internet, guest, SaaS</text>
+    <rect x="300" y="150" width="500" height="52" rx="6" fill="#d9e6f5" stroke="#2f5278"/>
+    <text x="550" y="182" text-anchor="middle">Level 4. Head office, dc02, files, database</text>
+    <rect x="320" y="220" width="460" height="52" rx="6" fill="#f8efe2" stroke="#8a5a12"/>
+    <text x="550" y="252" text-anchor="middle">Level 3.5. DMZ on the firewall, not on the core</text>
+    <rect x="340" y="290" width="420" height="52" rx="6" fill="#e5f2ea" stroke="#1e6b4f"/>
+    <text x="550" y="322" text-anchor="middle">Level 3. TOR operations, scanners, dc01 10.20.20.10</text>
+    <rect x="360" y="360" width="380" height="52" rx="6" fill="#efe6f5" stroke="#5c3d73"/>
+    <text x="550" y="392" text-anchor="middle">Level 2. NVR, access control, label printers</text>
+    <rect x="380" y="430" width="340" height="52" rx="6" fill="#e7eef6" stroke="#2f5278"/>
+    <text x="550" y="462" text-anchor="middle">Level 1. Door controllers, camera encoders</text>
+    <rect x="400" y="500" width="300" height="52" rx="6" fill="#e8eaed" stroke="#52606d"/>
+    <text x="550" y="532" text-anchor="middle">Level 0. Readers, contacts, camera heads</text>
+  </g>
+</svg>

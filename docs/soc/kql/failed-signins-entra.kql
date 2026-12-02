@@ -1,0 +1,6 @@
+// Template query. Not a measured result.
+SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType != 0
+| summarize Failures = count() by UserPrincipalName, ResultType, IPAddress
+| top 20 by Failures desc
