@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Data flows</title>
+  <desc id="desc">Sign-in stays on dc01 at 10.20.20.10. Inventory crosses to sql01 in the data center. Cameras stay on the recorder.</desc>
+  <rect width="1100" height="640" fill="#f4f6f8"/>
+  <text x="40" y="36" font-family="Segoe UI, sans-serif" font-size="20" fill="#1c2834">Data flows</text>
+  <text x="40" y="58" font-family="Segoe UI, sans-serif" font-size="13" fill="#52606d">Lab design, not production. Arrows are who starts the session.</text>
+  <g font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">
+    <rect x="40" y="100" width="200" height="56" rx="6" fill="#e7eef6" stroke="#2f5278"/>
+    <text x="140" y="133" text-anchor="middle">TOR PC</text>
+    <rect x="360" y="100" width="240" height="56" rx="6" fill="#e5f2ea" stroke="#1e6b4f"/>
+    <text x="480" y="133" text-anchor="middle">dc01 10.20.20.10</text>
+    <rect x="720" y="100" width="240" height="56" rx="6" fill="#efe6f5" stroke="#5c3d73"/>
+    <text x="840" y="133" text-anchor="middle">dc02 10.30.20.11</text>
+    <rect x="40" y="220" width="200" height="56" rx="6" fill="#e5f2ea" stroke="#1e6b4f"/>
+    <text x="140" y="253" text-anchor="middle">Scanner</text>
+    <rect x="360" y="220" width="240" height="56" rx="6" fill="#e5f2ea" stroke="#1e6b4f"/>
+    <text x="480" y="253" text-anchor="middle">file01 TCP 443</text>
+    <rect x="720" y="220" width="240" height="56" rx="6" fill="#efe6f5" stroke="#5c3d73"/>
+    <text x="840" y="253" text-anchor="middle">sql01 TCP 1433</text>
+    <rect x="40" y="340" width="200" height="56" rx="6" fill="#f8efe2" stroke="#8a5a12"/>
+    <text x="140" y="373" text-anchor="middle">Camera</text>
+    <rect x="360" y="340" width="240" height="56" rx="6" fill="#f8efe2" stroke="#8a5a12"/>
+    <text x="480" y="373" text-anchor="middle">nvr01, no internet</text>
+    <rect x="40" y="460" width="200" height="56" rx="6" fill="#d9e6f5" stroke="#2f5278"/>
+    <text x="140" y="493" text-anchor="middle">log01</text>
+    <rect x="360" y="460" width="240" height="56" rx="6" fill="#d9e6f5" stroke="#2f5278"/>
+    <text x="480" y="493" text-anchor="middle">log-hq01 10.30.24.10</text>
+    <rect x="720" y="460" width="240" height="56" rx="6" fill="#d9e6f5" stroke="#2f5278"/>
+    <text x="840" y="493" text-anchor="middle">SIEM, when connected</text>
+  </g>
+  <g stroke="#52606d" fill="none" stroke-width="1.5">
+    <path d="M240 128 H360"/>
+    <path d="M600 128 H720"/>
+    <path d="M240 248 H360"/>
+    <path d="M600 248 H720"/>
+    <path d="M240 368 H360"/>
+    <path d="M240 488 H360"/>
+    <path d="M600 488 H720"/>
+  </g>
+</svg>

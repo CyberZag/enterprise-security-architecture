@@ -1,0 +1,5 @@
+// Template query. Not a measured result.
+CommonSecurityLog
+| where TimeGenerated > ago(1h)
+| summarize Bytes = sum(ReceivedBytes) by SourceIP
+| top 10 by Bytes desc

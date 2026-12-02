@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph rackA [Rack A network]
+    fw["fw-hq-a and fw-hq-b"]
+    cores["core-hq and core-dc"]
+    oob["oob-sw01"]
+  end
+  subgraph rackB [Rack B compute]
+    hv["hv01 hv02 hv03"]
+    san["san01"]
+    bak["bak01"]
+  end
+  rackA --- rackB

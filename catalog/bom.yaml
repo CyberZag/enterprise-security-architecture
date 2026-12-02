@@ -1,0 +1,273 @@
+---
+version: 1
+note: >
+  Quantities are the design. lab_quantity is what the linked lab builds.
+  target_quantity is this architecture. Examples are product classes,
+  not a deployment and not a purchase order.
+
+items:
+  - id: BOM-FW-HQ
+    role: HQ edge firewall, HA pair, NGFW with IPS
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Next-generation firewall with IPS, IPsec, and an HA pair
+    examples: "FortiGate, Palo Alto Networks, a current pfSense or OPNsense pair for the lab"
+
+  - id: BOM-FW-WH
+    role: Warehouse edge firewall
+    lab_quantity: 1
+    target_quantity: 2
+    product_class: Same class as the HQ pair. The lab node is one pfSense VM.
+    examples: "pfSense CE in the warehouse lab; FortiGate or Palo Alto Networks for the target pair"
+
+  - id: BOM-FW-AZ
+    role: Azure hub firewall
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Cloud firewall in the hub, forced tunneling from the spokes
+    examples: Azure Firewall
+
+  - id: BOM-CORE-HQ
+    role: HQ office core switch
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Layer 3 stack or MLAG pair, 10 GbE uplinks toward distribution
+    examples: "Cisco Catalyst, Juniper EX or QFX, Arista, used enterprise gear in a lab"
+
+  - id: BOM-CORE-DC
+    role: Data center core switch
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Layer 3 pair. Server VLANs terminate here.
+    examples: "Cisco Catalyst or Nexus, Juniper QFX, Arista"
+
+  - id: BOM-CORE-WH
+    role: Warehouse core, collapsed core
+    lab_quantity: 1
+    target_quantity: 1
+    product_class: Layer 3 switch. No separate distribution layer at this site.
+    examples: The core01 image in the warehouse lab
+
+  - id: BOM-DIST-HQ
+    role: HQ distribution switches
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Layer 2 or light Layer 3 pair between the core and the floor IDFs
+    examples: "Cisco Catalyst, Juniper EX"
+
+  - id: BOM-ACC-HQ
+    role: HQ access switches
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: PoE access, 802.1X, DHCP snooping, one closet per office floor
+    examples: "Cisco Catalyst, Juniper EX, HPE Aruba"
+
+  - id: BOM-ACC-WH
+    role: Warehouse access switches
+    lab_quantity: 3
+    target_quantity: 3
+    product_class: PoE access. Office, floor, and dock.
+    examples: sw-office, sw-floor, and sw-dock in the warehouse lab
+
+  - id: BOM-OOB
+    role: Out-of-band switch
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Small managed switch, not trunked into the office core
+    examples: A separate 24-port managed switch for iLO, iDRAC, CIMC, UPS, and PDU
+
+  - id: BOM-SDWAN
+    role: Site routers or SD-WAN edges
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: The HA firewalls are the SD-WAN edge. A separate router is not added.
+    examples: "The firewall's IPsec and BGP feature, or a Meraki, Fortinet, or Cisco SD-WAN edge if the firewall is kept as a pure security stack"
+
+  - id: BOM-WLC
+    role: Wireless controller
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Controller for HQ APs. Warehouse lab APs are autonomous.
+    examples: "Cisco 9800, Aruba, or a cloud-managed controller"
+
+  - id: BOM-AP-HQ
+    role: HQ access points
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Wi-Fi 6 or Wi-Fi 6E, WPA3-Enterprise, one per floor in this plan
+    examples: Cisco, Aruba, or Ubiquiti enterprise APs
+
+  - id: BOM-AP-WH
+    role: Warehouse access points
+    lab_quantity: 4
+    target_quantity: 4
+    product_class: APs on the office, the floor, and the dock. Scanner SSID and corporate SSID.
+    examples: The four APs in the warehouse lab
+
+  - id: BOM-PRINT
+    role: Office printers
+    lab_quantity: 1
+    target_quantity: 3
+    product_class: Network printer on the printer VLAN. IPP. No fax line in this design.
+    examples: A current mid-size laser printer
+
+  - id: BOM-LABEL
+    role: Label printers
+    lab_quantity: 2
+    target_quantity: 2
+    product_class: Raw port 9100, as the warehouse lab already specifies
+    examples: A thermal label printer at the floor and one at the dock
+
+  - id: BOM-CAM
+    role: Cameras
+    lab_quantity: 3
+    target_quantity: 8
+    product_class: PoE fixed cameras. No direct internet path.
+    examples: Axis, Hanwha, or Hikvision as a class example, chosen after a vendor review
+
+  - id: BOM-NVR
+    role: Network video recorders
+    lab_quantity: 1
+    target_quantity: 2
+    product_class: Recorder on a server, footage retained on its own disks
+    examples: A recorder VM or a purpose-built NVR
+
+  - id: BOM-BADGE
+    role: Badge readers and door controllers
+    lab_quantity: 0
+    target_quantity: 6
+    product_class: Readers at the main entries, the warehouse, and the data center door
+    examples: HID or an equivalent 13.56 MHz reader, with a controller that speaks to acs01
+
+  - id: BOM-ACS
+    role: Access control server
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: On-prem server for badges. Not the same directory as Active Directory.
+    examples: Genetec, LenelS2, or Gallagher as the product class
+
+  - id: BOM-HV
+    role: Hypervisor hosts
+    lab_quantity: 0
+    target_quantity: 3
+    product_class: Three-node cluster so one host can be down for patching
+    examples: "Hyper-V, Proxmox VE, or VMware vSphere"
+
+  - id: BOM-STOR
+    role: Shared storage
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Dual-controller array on the storage VLAN. No user gateway.
+    examples: A small iSCSI or NFS array
+
+  - id: BOM-DC
+    role: Domain controllers
+    lab_quantity: 1
+    target_quantity: 3
+    product_class: Windows Server domain controllers. Two at HQ, one at the warehouse.
+    examples: Windows Server 2022
+
+  - id: BOM-FILE
+    role: File servers
+    lab_quantity: 1
+    target_quantity: 2
+    product_class: Windows file server. Separate from the domain controllers in the target.
+    examples: file01 in the lab, file-hq01 in the data center
+
+  - id: BOM-APP
+    role: Application server
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Windows or Linux member server for the line-of-business app
+    examples: Windows Server or Ubuntu LTS
+
+  - id: BOM-SQL
+    role: Database server
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Relational database with transparent data encryption
+    examples: SQL Server
+
+  - id: BOM-BAK
+    role: Backup servers
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Backup platform with an immutable repository and a scheduled restore test
+    examples: "Veeam, Commvault, or a restic-class copy plus object lock for the lab"
+
+  - id: BOM-LOG
+    role: Log collectors
+    lab_quantity: 1
+    target_quantity: 2
+    product_class: Syslog and Windows event collector, forwarding to the SIEM
+    examples: log01 in the lab, log-hq01 in the data center
+
+  - id: BOM-PROXY
+    role: Explicit proxy
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Forward proxy for server patching. Users do not browse through it.
+    examples: A small Squid or firewall proxy on TCP 8080
+
+  - id: BOM-PKI
+    role: Issuing CA
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Online issuing CA. Offline root stays powered off in the safe.
+    examples: Active Directory Certificate Services
+
+  - id: BOM-PAW
+    role: Privileged access workstations
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Hardened desktops used only for administration
+    examples: Windows 11 on dedicated hardware
+
+  - id: BOM-JUMP
+    role: Tier-1 jump host
+    lab_quantity: 0
+    target_quantity: 1
+    product_class: Member server for server administration. No domain controller sign-in.
+    examples: Windows Server with Remote Desktop, reached from the PAW VLAN
+
+  - id: BOM-UPS
+    role: UPS
+    lab_quantity: 0
+    target_quantity: 4
+    product_class: Online UPS for the data center racks, plus a smaller UPS in each closet
+    examples: APC or Eaton, with the network card on the OOB VLAN
+
+  - id: BOM-PDU
+    role: Metered PDU
+    lab_quantity: 0
+    target_quantity: 4
+    product_class: Metered rack PDU. Management interface on the OOB switch.
+    examples: APC, Eaton, or Raritan
+
+  - id: BOM-ENV
+    role: Environmental sensors
+    lab_quantity: 0
+    target_quantity: 2
+    product_class: Temperature and leak sensor in the data center, alarm to the collector
+    examples: A room monitor with an SNMP or HTTPS trap to log-hq01
+
+  - id: BOM-PHONE
+    role: Phones
+    lab_quantity: 0
+    target_quantity: 12
+    product_class: PoE desk phones on the voice VLAN
+    examples: A current SIP handset
+
+  - id: BOM-SCAN
+    role: Handheld scanners
+    lab_quantity: 1
+    target_quantity: 8
+    product_class: Wi-Fi barcode scanners on the scanner SSID
+    examples: A Zebra or Honeywell class handheld
+
+  - id: BOM-PBX
+    role: Phone systems
+    lab_quantity: 1
+    target_quantity: 2
+    product_class: On-prem PBX or an SBC in front of a cloud PBX
+    examples: pbx01 in the warehouse lab, pbx-hq01 on the HQ voice VLAN

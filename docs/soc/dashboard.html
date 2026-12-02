@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAMPLE DATA. Contoso operations layout</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2834;
+      --muted: #52606d;
+      --line: #d5dbe3;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --sample: #8c3a3a;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: var(--sample);
+      color: #fff;
+      padding: 16px 24px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 650;
+    }
+    header p {
+      margin: 0;
+      max-width: 70ch;
+    }
+    main {
+      padding: 20px 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px 16px;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .note {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      height: 8px;
+      background: #d9e6f5;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .bar span {
+      display: block;
+      height: 8px;
+      background: #2f5278;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SAMPLE DATA</h1>
+    <p>These figures are placeholders so the layout can be reviewed. They are not from a tenant, a sensor, a lab run, or a measured result.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Alerts by severity</h2>
+      <p class="note">Sample counts for a 24-hour layout. Not a queue.</p>
+      <table>
+        <thead><tr><th>Severity</th><th>Sample count</th></tr></thead>
+        <tbody>
+          <tr><td>High</td><td>2</td></tr>
+          <tr><td>Medium</td><td>5</td></tr>
+          <tr><td>Low</td><td>9</td></tr>
+          <tr><td>Informational</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>MITRE mapping</h2>
+      <p class="note">Sample tactic labels for the use-case list. Not coverage.</p>
+      <table>
+        <thead><tr><th>Tactic</th><th>Sample alerts</th></tr></thead>
+        <tbody>
+          <tr><td>Initial access</td><td>3</td></tr>
+          <tr><td>Credential access</td><td>4</td></tr>
+          <tr><td>Impact</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Top talkers</h2>
+      <p class="note">Sample byte bars. Not firewall counters.</p>
+      <p>10.20.30.51 <span class="bar"><span style="width:80%"></span></span></p>
+      <p>10.10.30.20 <span class="bar"><span style="width:55%"></span></span></p>
+      <p>10.20.50.80 <span class="bar"><span style="width:30%"></span></span></p>
+    </section>
+    <section>
+      <h2>Failed logons</h2>
+      <p class="note">Sample 4625 and sign-in failures. Not a spray.</p>
+      <table>
+        <thead><tr><th>Account</th><th>Sample failures</th></tr></thead>
+        <tbody>
+          <tr><td>a.okonkwo</td><td>3</td></tr>
+          <tr><td>b.singh</td><td>2</td></tr>
+          <tr><td>user01</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>EDR status</h2>
+      <p class="note">Sample onboarding states. Not a device census.</p>
+      <table>
+        <thead><tr><th>State</th><th>Sample devices</th></tr></thead>
+        <tbody>
+          <tr><td>Onboarded</td><td>12</td></tr>
+          <tr><td>Not onboarded</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Patch and vulnerability age</h2>
+      <p class="note">Sample age buckets. Not a compliance percentage.</p>
+      <table>
+        <thead><tr><th>Age</th><th>Sample items</th></tr></thead>
+        <tbody>
+          <tr><td>Under 15 days</td><td>4</td></tr>
+          <tr><td>15 to 29 days</td><td>2</td></tr>
+          <tr><td>30 days and older</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Backup status</h2>
+      <p class="note">Sample job states for BackupJob_CL. Not a restore test.</p>
+      <table>
+        <thead><tr><th>Status</th><th>Sample jobs</th></tr></thead>
+        <tbody>
+          <tr><td>Success</td><td>6</td></tr>
+          <tr><td>Failed</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

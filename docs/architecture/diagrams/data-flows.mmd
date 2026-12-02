@@ -1,0 +1,7 @@
+flowchart LR
+  pc["TOR PC"] --> dc01["dc01 10.20.20.10"]
+  scan["Scanner"] --> file01["file01"]
+  file01 --> sql["sql01 10.30.23.10"]
+  cam["Camera"] --> nvr["nvr01"]
+  dc01 --> dc02["dc02 10.30.20.11"]
+  col["log01"] --> sent["Collector then SIEM"]

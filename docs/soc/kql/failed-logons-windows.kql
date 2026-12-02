@@ -1,0 +1,6 @@
+// Template query. Not a measured result.
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| summarize Failures = count() by Account, IpAddress, Computer
+| top 20 by Failures desc

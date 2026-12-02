@@ -1,0 +1,4 @@
+// Template query. Not a measured result.
+DeviceInfo
+| summarize arg_max(TimeGenerated, OnboardingStatus, SensorHealthState) by DeviceId
+| summarize Devices = count() by OnboardingStatus, SensorHealthState

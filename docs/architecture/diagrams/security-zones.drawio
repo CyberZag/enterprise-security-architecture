@@ -1,0 +1,17 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="security-zones.drawio" name="security-zones">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Level 5 internet guest SaaS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="40" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="3" value="Level 4 head office dc02 files data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="120" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="4" value="Level 3.5 DMZ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="200" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="5" value="Level 3 TOR scanners dc01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="280" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="6" value="Level 2 NVR access control labels" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="360" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="7" value="Level 1 controllers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="440" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="8" value="Level 0 readers and camera heads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="300" y="520" width="220" height="60" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

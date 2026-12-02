@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">TOR warehouse floor</title>
+  <desc id="desc">Office, floor, docks, and server room. VLAN 20 stays on core01. dc01 is 10.20.20.10.</desc>
+  <rect width="1100" height="620" fill="#f4f6f8"/>
+  <text x="40" y="36" font-family="Segoe UI, sans-serif" font-size="20" fill="#1c2834">TOR warehouse floor</text>
+  <text x="40" y="58" font-family="Segoe UI, sans-serif" font-size="13" fill="#52606d">10.20.0.0/16. VLAN N is 10.20.N.0/24. Lab design, not production.</text>
+  <rect x="40" y="90" width="320" height="480" rx="8" fill="#e7eef6" stroke="#2f5278"/>
+  <text x="60" y="120" font-family="Segoe UI, sans-serif" font-size="16" fill="#1c2834">Office</text>
+  <text x="60" y="148" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">sw-office closet, VLAN 10 mgmt 10.20.10.11</text>
+  <text x="60" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Staff PCs, VLAN 30, 10.20.30.0/24</text>
+  <text x="60" y="196" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">AP, phone, printer, camera</text>
+  <rect x="60" y="230" width="280" height="200" rx="6" fill="#efe6f5" stroke="#5c3d73"/>
+  <text x="80" y="260" font-family="Segoe UI, sans-serif" font-size="15" fill="#1c2834">Server room</text>
+  <text x="80" y="286" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">fw01 10.20.1.1</text>
+  <text x="80" y="308" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">core01 10.20.10.1</text>
+  <text x="80" y="330" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">dc01 10.20.20.10</text>
+  <text x="80" y="352" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">file01, log01, nvr01, pbx01</text>
+  <text x="80" y="374" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">VLAN 20 is patched only here</text>
+  <rect x="380" y="90" width="360" height="480" rx="8" fill="#e5f2ea" stroke="#1e6b4f"/>
+  <text x="400" y="120" font-family="Segoe UI, sans-serif" font-size="16" fill="#1c2834">Floor</text>
+  <text x="400" y="148" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">sw-floor 10.20.10.12</text>
+  <text x="400" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Scanners VLAN 40, 10.20.40.0/24</text>
+  <text x="400" y="196" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Label printer VLAN 80</text>
+  <text x="400" y="220" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Cameras VLAN 70, no internet</text>
+  <text x="400" y="244" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Two APs, scanner SSID on VLAN 40</text>
+  <rect x="760" y="90" width="300" height="480" rx="8" fill="#f8efe2" stroke="#8a5a12"/>
+  <text x="780" y="120" font-family="Segoe UI, sans-serif" font-size="16" fill="#1c2834">Docks</text>
+  <text x="780" y="148" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">sw-dock 10.20.10.13</text>
+  <text x="780" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Dock PCs stay on VLAN 30</text>
+  <text x="780" y="196" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Label printer, phones, camera, AP</text>
+  <text x="780" y="220" font-family="Segoe UI, sans-serif" font-size="13" fill="#1c2834">Badge VLAN 110 is an extension</text>
+</svg>

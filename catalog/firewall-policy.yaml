@@ -1,0 +1,979 @@
+---
+version: 1
+default_action: deny
+note: >
+  A rule is who may start a flow. The warehouse core ACLs are stateless,
+  so return traffic is a rule of its own there. The firewalls are stateful.
+  phase lab is what the warehouse lab already builds. phase target is this
+  architecture. phase both applies in either reading.
+
+rules:
+  - id: TOR-001
+    phase: both
+    site: tor
+    source: warehouse-guest
+    destination: rfc1918
+    service: any
+    action: deny
+    log: true
+    reason: Guest Wi-Fi reaches the internet and its own gateway.
+
+  - id: TOR-002
+    phase: both
+    site: tor
+    source: warehouse-guest
+    destination: public-dns
+    service: dns
+    action: allow
+    log: true
+    reason: Guest scopes use 1.1.1.1 and 1.0.0.1, not the domain controllers.
+
+  - id: TOR-003
+    phase: both
+    site: tor
+    source: warehouse-guest
+    destination: internet
+    service: web
+    action: allow
+    log: false
+    reason: Visitors can browse. The RFC 1918 deny is above this permit.
+
+  - id: TOR-004
+    phase: both
+    site: tor
+    source: scanners
+    destination: dc01
+    service: dns
+    action: allow
+    log: true
+    reason: Handhelds resolve the scanner app by name.
+
+  - id: TOR-005
+    phase: both
+    site: tor
+    source: scanners
+    destination: file01
+    service: https
+    action: allow
+    log: true
+    reason: The scanner app is HTTPS on file01.
+
+  - id: TOR-006
+    phase: both
+    site: tor
+    source: scanners
+    destination: label-printers
+    service: raw-print
+    action: allow
+    log: true
+    reason: The lab prints labels on TCP 9100.
+
+  - id: TOR-007
+    phase: both
+    site: tor
+    source: scanners
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: A scanner is not a general client and has no internet path.
+
+  - id: TOR-008
+    phase: both
+    site: tor
+    source: warehouse-cameras
+    destination: nvr01
+    service: camera-ingest
+    action: allow
+    log: true
+    reason: Footage goes to the recorder.
+
+  - id: TOR-009
+    phase: both
+    site: tor
+    source: warehouse-cameras
+    destination: dc01
+    service: ntp
+    action: allow
+    log: false
+    reason: Cameras take time from the site DC.
+
+  - id: TOR-010
+    phase: both
+    site: tor
+    source: warehouse-cameras
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: Cameras have no internet permit.
+
+  - id: TOR-011
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: dc01
+    service: identity
+    action: allow
+    log: true
+    reason: Dock and office PCs authenticate to the site DC.
+
+  - id: TOR-012
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: file01
+    service: smb
+    action: allow
+    log: true
+    reason: The office and warehouse shares are on file01.
+
+  - id: TOR-013
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: warehouse-printers
+    service: print
+    action: allow
+    log: false
+    reason: Staff print. Scanners use the narrower raw-print rule.
+
+  - id: TOR-014
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: portal01
+    service: https
+    action: allow
+    log: true
+    reason: The optional DMZ portal is HTTPS only.
+
+  - id: TOR-015
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: internet
+    service: web
+    action: allow
+    log: false
+    reason: Office and dock PCs browse. DNS stays on the site DC.
+
+  - id: TOR-016
+    phase: both
+    site: tor
+    source: admin01
+    destination: warehouse-mgmt
+    service: ssh
+    action: allow
+    log: true
+    reason: The lab allows SSH from 10.20.30.10 only.
+
+  - id: TOR-017
+    phase: target
+    site: tor
+    source: paw
+    destination: warehouse-mgmt
+    service: ssh
+    action: allow
+    log: true
+    reason: After the PAW path is tested, switch administration moves to the PAW subnet.
+
+  - id: TOR-018
+    phase: both
+    site: tor
+    source: warehouse-office
+    destination: warehouse-mgmt
+    service: any
+    action: deny
+    log: true
+    reason: The rest of the office VLAN is not the network team. admin01 is the host exception in WH-016.
+
+  - id: TOR-019
+    phase: both
+    site: tor
+    source: warehouse-wifi
+    destination: dc01
+    service: identity
+    action: allow
+    log: true
+    reason: Corporate laptops authenticate. They are a separate VLAN from the office.
+
+  - id: TOR-020
+    phase: both
+    site: tor
+    source: warehouse-wifi
+    destination: file01
+    service: smb
+    action: allow
+    log: true
+    reason: Staff on Wi-Fi use the same file server.
+
+  - id: TOR-021
+    phase: both
+    site: tor
+    source: warehouse-wifi
+    destination: warehouse-printers
+    service: print
+    action: allow
+    log: false
+    reason: Staff on Wi-Fi can print.
+
+  - id: TOR-022
+    phase: both
+    site: tor
+    source: warehouse-wifi
+    destination: warehouse-office
+    service: any
+    action: deny
+    log: true
+    reason: Wi-Fi does not start sessions into the wired office VLAN.
+
+  - id: TOR-023
+    phase: both
+    site: tor
+    source: warehouse-wifi
+    destination: warehouse-mgmt
+    service: any
+    action: deny
+    log: true
+    reason: Wireless clients do not administer switches.
+
+  - id: TOR-024
+    phase: both
+    site: tor
+    source: warehouse-printers
+    destination: warehouse-office
+    service: print-reply
+    action: allow
+    log: false
+    reason: The core ACLs are stateless. Printer replies are an explicit permit.
+
+  - id: TOR-025
+    phase: both
+    site: tor
+    source: warehouse-printers
+    destination: warehouse-wifi
+    service: print-reply
+    action: allow
+    log: false
+    reason: Same stateless return path for corporate Wi-Fi.
+
+  - id: TOR-026
+    phase: both
+    site: tor
+    source: warehouse-printers
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: Printers do not browse and do not open sessions to servers.
+
+  - id: TOR-027
+    phase: both
+    site: tor
+    source: warehouse-voice
+    destination: pbx01
+    service: voice
+    action: allow
+    log: false
+    reason: Phones register to the site PBX.
+
+  - id: TOR-028
+    phase: both
+    site: tor
+    source: warehouse-voice
+    destination: dc01
+    service: ntp
+    action: allow
+    log: false
+    reason: Phones take time from the site DC.
+
+  - id: TOR-029
+    phase: both
+    site: tor
+    source: warehouse-voice
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: A phone is not a workstation.
+
+  - id: TOR-030
+    phase: lab
+    site: tor
+    source: warehouse-servers
+    destination: internet
+    service: web
+    action: allow
+    log: true
+    reason: The lab lets the server VLAN patch and resolve external names directly.
+
+  - id: TOR-031
+    phase: target
+    site: tor
+    source: warehouse-servers
+    destination: proxy01
+    service: proxy
+    action: allow
+    log: true
+    reason: The target sends server patch traffic through the explicit proxy.
+
+  - id: TOR-032
+    phase: both
+    site: tor
+    source: warehouse-mgmt
+    destination: dc01
+    service: mgmt-support
+    action: allow
+    log: true
+    reason: Switches send syslog, NTP, DNS, and RADIUS to the site DC and the collector.
+
+  - id: TOR-033
+    phase: both
+    site: tor
+    source: warehouse-dmz
+    destination: internet
+    service: web
+    action: allow
+    log: true
+    reason: The optional portal can fetch updates.
+
+  - id: TOR-034
+    phase: both
+    site: tor
+    source: warehouse-dmz
+    destination: rfc1918
+    service: any
+    action: deny
+    log: true
+    reason: The portal does not open a session to the DC or the file server.
+
+  - id: TOR-035
+    phase: both
+    site: tor
+    source: internet
+    destination: warehouse-firewall
+    service: any
+    action: deny
+    log: true
+    reason: The WAN side does not publish the firewall UI or RDP.
+
+  - id: TOR-036
+    phase: lab
+    site: tor
+    source: internet
+    destination: fw01
+    service: openvpn
+    action: allow
+    log: true
+    reason: The lab terminates OpenVPN on UDP 1194.
+
+  - id: TOR-037
+    phase: lab
+    site: tor
+    source: vpn
+    destination: warehouse-servers
+    service: staff-apps
+    action: allow
+    log: true
+    reason: The lab VPN may reach servers, the office VLAN, and printers.
+
+  - id: TOR-038
+    phase: both
+    site: tor
+    source: vpn
+    destination: warehouse-guest
+    service: any
+    action: deny
+    log: true
+    reason: Remote access is not a path onto guest Wi-Fi.
+
+  - id: TOR-039
+    phase: both
+    site: tor
+    source: vpn
+    destination: scanners
+    service: any
+    action: deny
+    log: true
+    reason: Remote access is not a path onto the floor scanners.
+
+  - id: TOR-040
+    phase: both
+    site: tor
+    source: vpn
+    destination: warehouse-cameras
+    service: any
+    action: deny
+    log: true
+    reason: Remote access is not a path onto the cameras.
+
+  - id: TOR-041
+    phase: both
+    site: tor
+    source: vpn
+    destination: warehouse-mgmt
+    service: any
+    action: deny
+    log: true
+    reason: The VPN pool is not the switch management plane.
+
+  - id: TOR-042
+    phase: target
+    site: tor
+    source: warehouse-badge
+    destination: acs01
+    service: badge
+    action: allow
+    log: true
+    reason: Door controllers report to the access-control server.
+
+  - id: TOR-043
+    phase: target
+    site: tor
+    source: warehouse-badge
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: Badge gear has no internet and no path to identity beyond what acs01 needs.
+
+  - id: HQ-001
+    phase: target
+    site: hq
+    source: hq-guest
+    destination: rfc1918
+    service: any
+    action: deny
+    log: true
+    reason: HQ guest Wi-Fi is internet only.
+
+  - id: HQ-002
+    phase: target
+    site: hq
+    source: hq-guest
+    destination: public-dns
+    service: dns
+    action: allow
+    log: true
+    reason: Guest DNS is public, matching the warehouse pattern.
+
+  - id: HQ-003
+    phase: target
+    site: hq
+    source: hq-guest
+    destination: internet
+    service: web
+    action: allow
+    log: false
+    reason: Visitors at the Toronto office can browse.
+
+  - id: HQ-004
+    phase: target
+    site: hq
+    source: hq-office
+    destination: identity
+    service: identity
+    action: allow
+    log: true
+    reason: HQ PCs authenticate to dc01 and dc02.
+
+  - id: HQ-005
+    phase: target
+    site: hq
+    source: hq-office
+    destination: file-hq01
+    service: smb
+    action: allow
+    log: true
+    reason: HQ staff use the HQ file server.
+
+  - id: HQ-006
+    phase: target
+    site: hq
+    source: hq-office
+    destination: app01
+    service: https
+    action: allow
+    log: true
+    reason: The line-of-business app is published on HTTPS.
+
+  - id: HQ-007
+    phase: target
+    site: hq
+    source: hq-office
+    destination: sql01
+    service: any
+    action: deny
+    log: true
+    reason: Workstations do not talk to the database. The app does.
+
+  - id: HQ-008
+    phase: target
+    site: hq
+    source: hq-office
+    destination: internet
+    service: web
+    action: allow
+    log: false
+    reason: Office staff browse. DNS is the domain controller.
+
+  - id: HQ-009
+    phase: target
+    site: hq
+    source: finance
+    destination: identity
+    service: identity
+    action: allow
+    log: true
+    reason: Finance PCs are domain members.
+
+  - id: HQ-010
+    phase: target
+    site: hq
+    source: finance
+    destination: file-hq01
+    service: smb
+    action: allow
+    log: true
+    reason: Finance uses its own share, enforced again with AGDLP.
+
+  - id: HQ-011
+    phase: target
+    site: hq
+    source: finance
+    destination: app01
+    service: https
+    action: allow
+    log: true
+    reason: Finance reaches the app over HTTPS.
+
+  - id: HQ-012
+    phase: target
+    site: hq
+    source: finance
+    destination: sql01
+    service: any
+    action: deny
+    log: true
+    reason: Finance does not get a direct database session.
+
+  - id: HQ-013
+    phase: target
+    site: hq
+    source: finance
+    destination: scanners
+    service: any
+    action: deny
+    log: true
+    reason: Finance workstations are not floor devices.
+
+  - id: HQ-014
+    phase: target
+    site: hq
+    source: hq-wifi
+    destination: finance
+    service: any
+    action: deny
+    log: true
+    reason: Corporate Wi-Fi does not start sessions into the finance VLAN.
+
+  - id: HQ-015
+    phase: target
+    site: hq
+    source: hq-cameras
+    destination: nvr-hq01
+    service: camera-ingest
+    action: allow
+    log: true
+    reason: HQ cameras record to nvr-hq01.
+
+  - id: HQ-016
+    phase: target
+    site: hq
+    source: hq-cameras
+    destination: dc01
+    service: ntp
+    action: allow
+    log: false
+    reason: HQ cameras take time from the PDC emulator.
+
+  - id: HQ-017
+    phase: target
+    site: hq
+    source: hq-cameras
+    destination: any
+    service: any
+    action: deny
+    log: true
+    reason: HQ cameras have no internet permit.
+
+  - id: HQ-018
+    phase: target
+    site: hq
+    source: hq-badge
+    destination: acs01
+    service: badge
+    action: allow
+    log: true
+    reason: HQ readers report to the access-control server.
+
+  - id: HQ-019
+    phase: target
+    site: hq
+    source: hq-voice
+    destination: pbx-hq01
+    service: voice
+    action: allow
+    log: false
+    reason: HQ phones register to the HQ PBX.
+
+  - id: HQ-020
+    phase: target
+    site: hq
+    source: paw
+    destination: identity
+    service: admin-remote
+    action: allow
+    log: true
+    reason: Tier 0 administration is RDP and WinRM from the PAW VLAN.
+
+  - id: HQ-021
+    phase: target
+    site: hq
+    source: paw
+    destination: oob
+    service: oob-admin
+    action: allow
+    log: true
+    reason: Hardware management is reached from the PAW only.
+
+  - id: HQ-022
+    phase: target
+    site: hq
+    source: jump01
+    destination: member-servers
+    service: admin-remote
+    action: allow
+    log: true
+    reason: Tier 1 uses the jump host for member servers.
+
+  - id: HQ-023
+    phase: target
+    site: hq
+    source: jump01
+    destination: identity
+    service: any
+    action: deny
+    log: true
+    reason: The jump host is not a path onto the domain controllers.
+
+  - id: HQ-024
+    phase: target
+    site: hq
+    source: hq-office
+    destination: paw
+    service: any
+    action: deny
+    log: true
+    reason: Daily PCs do not reach the PAW VLAN.
+
+  - id: HQ-025
+    phase: target
+    site: hq
+    source: oob
+    destination: log-hq01
+    service: syslog-tls
+    action: allow
+    log: true
+    reason: UPS, PDU, and hardware controllers send logs out. They do not accept a return path from users.
+
+  - id: HQ-026
+    phase: target
+    site: hq
+    source: oob
+    destination: dc01
+    service: ntp
+    action: allow
+    log: false
+    reason: OOB devices take time from the PDC emulator.
+
+  - id: HQ-027
+    phase: target
+    site: hq
+    source: any
+    destination: oob
+    service: any
+    action: deny
+    log: true
+    reason: Everything except the PAW rule is denied toward OOB. HQ-021 is the exception.
+
+  - id: HQ-028
+    phase: target
+    site: hq
+    source: app01
+    destination: sql01
+    service: sql
+    action: allow
+    log: true
+    reason: The app is the only server that opens TCP 1433.
+
+  - id: HQ-029
+    phase: target
+    site: hq
+    source: any-user
+    destination: storage
+    service: any
+    action: no-route
+    log: false
+    reason: The storage VLAN has no gateway and is not advertised.
+
+  - id: HQ-030
+    phase: target
+    site: hq
+    source: clients
+    destination: pki01
+    service: pki-client
+    action: allow
+    log: true
+    reason: Domain members fetch the CRL and request certificates from the issuing CA.
+
+  - id: HQ-031
+    phase: target
+    site: hq
+    source: hq-dmz
+    destination: rfc1918
+    service: any
+    action: deny
+    log: true
+    reason: The HQ DMZ does not initiate into the data center.
+
+  - id: HQ-032
+    phase: target
+    site: hq
+    source: internet
+    destination: hq-firewall
+    service: ipsec
+    action: allow
+    log: true
+    reason: Site-to-site IPsec is the inbound exception on the HQ firewalls.
+
+  - id: HQ-033
+    phase: target
+    site: hq
+    source: internet
+    destination: hq-firewall
+    service: any
+    action: deny
+    log: true
+    reason: HQ does not publish RDP, the firewall UI, or the lab's OpenVPN port.
+
+  - id: SITE-001
+    phase: target
+    site: intersite
+    source: dc01
+    destination: dc02
+    service: ad-replication
+    action: allow
+    log: true
+    reason: dc01 on TOR VLAN 20 replicates with dc02 in the data center.
+
+  - id: SITE-002
+    phase: target
+    site: intersite
+    source: file01
+    destination: sql01
+    service: sql
+    action: allow
+    log: true
+    reason: The scanner app writes inventory to sql01 and to nothing else in the data VLAN.
+
+  - id: SITE-003
+    phase: target
+    site: intersite
+    source: log01
+    destination: log-hq01
+    service: syslog-tls
+    action: allow
+    log: true
+    reason: Warehouse logs forward to the HQ collector.
+
+  - id: SITE-004
+    phase: target
+    site: intersite
+    source: bak-tor
+    destination: bak01
+    service: backup-agent
+    action: allow
+    log: true
+    reason: The warehouse backup proxy sends jobs to the HQ backup server.
+
+  - id: SITE-005
+    phase: target
+    site: intersite
+    source: hq-office
+    destination: file01
+    service: smb
+    action: allow
+    log: true
+    reason: Named HQ staff reach the warehouse share. Finance is not in that group, and the share ACL is the second control.
+
+  - id: SITE-006
+    phase: target
+    site: intersite
+    source: finance
+    destination: file01
+    service: any
+    action: deny
+    log: true
+    reason: Finance has no path to the warehouse file server.
+
+  - id: SITE-007
+    phase: target
+    site: intersite
+    source: warehouse-untrusted
+    destination: hq-internal
+    service: any
+    action: deny
+    log: true
+    reason: Guest, scanners, cameras, badge, and warehouse management are not routed to HQ as general clients.
+
+  - id: SITE-008
+    phase: target
+    site: intersite
+    source: warehouse-servers
+    destination: oob
+    service: any
+    action: deny
+    log: true
+    reason: The warehouse has no route to out-of-band management.
+
+  - id: SITE-009
+    phase: target
+    site: intersite
+    source: warehouse-servers
+    destination: storage
+    service: any
+    action: no-route
+    log: false
+    reason: Storage is not advertised across the tunnel.
+
+  - id: AZ-001
+    phase: target
+    site: azure
+    source: aadconnect01
+    destination: entra
+    service: https
+    action: allow
+    log: true
+    reason: Entra Connect is outbound HTTPS. There is no inbound listener for sync.
+
+  - id: AZ-002
+    phase: target
+    site: azure
+    source: log-hq01
+    destination: sentinel
+    service: https
+    action: allow
+    log: true
+    reason: The collector ships with the Azure Monitor Agent over HTTPS.
+
+  - id: AZ-003
+    phase: target
+    site: azure
+    source: bak01
+    destination: azure-backup-pe
+    service: https
+    action: allow
+    log: true
+    reason: The offsite copy is a private endpoint, not a public blob.
+
+  - id: AZ-004
+    phase: target
+    site: azure
+    source: paw
+    destination: azure-bastion
+    service: https
+    action: allow
+    log: true
+    reason: Azure administration from the PAW uses Bastion.
+
+  - id: AZ-005
+    phase: target
+    site: azure
+    source: hq-office
+    destination: azure-vms
+    service: admin-remote
+    action: deny
+    log: true
+    reason: Office PCs do not RDP into Azure virtual machines.
+
+  - id: AZ-006
+    phase: target
+    site: azure
+    source: azure-spokes
+    destination: warehouse-untrusted
+    service: any
+    action: deny
+    log: true
+    reason: Cloud subnets have no path to scanners, cameras, guest, or badge networks.
+
+  - id: AZ-007
+    phase: target
+    site: azure
+    source: any
+    destination: azure-spokes
+    service: any
+    action: deny
+    log: true
+    reason: Azure Firewall and the NSGs default to deny. The allows above are the exceptions.
+
+  - id: ZT-001
+    phase: target
+    site: remote
+    source: ztna
+    destination: file-hq01
+    service: smb
+    action: allow
+    log: true
+    reason: Staff remote access publishes the HQ file server, not the whole site.
+
+  - id: ZT-002
+    phase: target
+    site: remote
+    source: ztna
+    destination: app01
+    service: https
+    action: allow
+    log: true
+    reason: Staff remote access publishes the app over HTTPS.
+
+  - id: ZT-003
+    phase: target
+    site: remote
+    source: ztna
+    destination: identity
+    service: any
+    action: deny
+    log: true
+    reason: The staff ZTNA pool does not administer domain controllers.
+
+  - id: ZT-004
+    phase: target
+    site: remote
+    source: ztna
+    destination: warehouse-mgmt
+    service: any
+    action: deny
+    log: true
+    reason: ZTNA is not a management-plane VPN.
+
+  - id: ZT-005
+    phase: target
+    site: remote
+    source: internet
+    destination: any-internal
+    service: rdp
+    action: deny
+    log: true
+    reason: RDP is not published on any public address.

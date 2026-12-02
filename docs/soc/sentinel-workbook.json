@@ -1,0 +1,121 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "# Contoso design workbook\n\nTemplate queries. Not a measured result. Replace the nil subscription ID before import.\n"
+      },
+      "name": "intro"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SecurityAlert\n| where TimeGenerated > ago(24h)\n| summarize Alerts = count() by AlertSeverity\n| order by AlertSeverity asc\n",
+        "size": 0,
+        "title": "Alerts by severity",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "alerts-by-severity"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| extend Tactic = tostring(Tactics[0])\n| summarize Alerts = count() by Tactic\n| order by Alerts desc\n",
+        "size": 0,
+        "title": "Alerts by tactic",
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "mitre-tactics"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "CommonSecurityLog\n| where TimeGenerated > ago(1h)\n| summarize Bytes = sum(ReceivedBytes) by SourceIP\n| top 10 by Bytes desc\n",
+        "size": 0,
+        "title": "Top talkers",
+        "timeContext": {
+          "durationMs": 3600000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "top-talkers"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SecurityEvent\n| where TimeGenerated > ago(24h)\n| where EventID == 4625\n| summarize Failures = count() by Account, IpAddress, Computer\n| top 20 by Failures desc\n",
+        "size": 0,
+        "title": "Failed Windows logons",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "failed-logons"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SigninLogs\n| where TimeGenerated > ago(24h)\n| where ResultType != 0\n| summarize Failures = count() by UserPrincipalName, ResultType, IPAddress\n| top 20 by Failures desc\n",
+        "size": 0,
+        "title": "Failed cloud sign-ins",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "failed-signins"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "DeviceInfo\n| summarize arg_max(TimeGenerated, OnboardingStatus, SensorHealthState) by DeviceId\n| summarize Devices = count() by OnboardingStatus, SensorHealthState\n",
+        "size": 0,
+        "title": "EDR status",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "edr-status"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "BackupJob_CL\n| where TimeGenerated > ago(2d)\n| summarize arg_max(TimeGenerated, Status_s, Workload_s) by JobName_s\n| summarize Jobs = count() by Status_s\n",
+        "size": 0,
+        "title": "Backup status",
+        "timeContext": {
+          "durationMs": 172800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "backup-status"
+    }
+  ],
+  "fallbackResourceIds": [
+    "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-sec-canadacentral/providers/Microsoft.OperationalInsights/workspaces/law-contoso-design"
+  ],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}
