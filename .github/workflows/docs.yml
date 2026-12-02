@@ -49,6 +49,5 @@ jobs:
             --timeout 20
             --max-retries 2
             --max-concurrency 4
-            --exclude-mail
             "**/*.md"
             "docs/soc/dashboard.html"
